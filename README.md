@@ -1,15 +1,6 @@
 # ETP-MIA: Enhanced Two-Phase Membership Inference Attacks
 
-Official implementation of **"Enhanced Two-Phase Membership Inference Attacks on Large Language Models"** (TACL submission).
-
-## Overview
-
-ETP-MIA improves membership inference attacks through information-theoretic feature selection and ensemble aggregation.
-
-**Key Results:**
-- WikiMIA-128: 91.4% AUROC
-- BookMIA: 94.9% AUROC
-- Real-world: Detected 4 copyrighted books in LLaMA-3-70B
+Official implementation of **"Enhanced Two-Phase Membership Inference Attacks on Large Language Models"**.
 
 ## Installation
 
@@ -21,7 +12,7 @@ pip install torch transformers accelerate scikit-learn scipy numpy pandas tqdm
 
 Two experiments:
 1. **Benchmarking** - Test on WikiMIA/MIMIR/BookMIA with known labels
-2. **Copyright Detection** - Detect books in LLaMA-3 without training data
+2. **Copyright Detection** - Detect books in LLaMA-3
 
 ---
 
@@ -83,7 +74,7 @@ python proposed.py \
   --granularity_filter "paragraph_tokens" \
   --outdir_proposed "work_bookmia/proposed" \
   --selectors none mrmr cmi mine \
-  --k_features 32
+  --k_features N
 ```
 
 **Output:** Trained models in `work_bookmia/proposed/`
@@ -162,7 +153,7 @@ python proposed.py \
   --granularity_filter "paragraph_tokens" \
   --outdir_proposed "work_proxy/proposed" \
   --selectors none mrmr cmi mine \
-  --k_features 32
+  --k_features N
 ```
 
 **Step 4: Export trained models**
