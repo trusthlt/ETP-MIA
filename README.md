@@ -1,6 +1,8 @@
 # ETP-MIA: Enhanced Two-Phase Membership Inference Attacks
 
-Official implementation of **"Enhanced Two-Phase Membership Inference Attacks on Large Language Models"**.
+Official implementation of **"Enhanced Two-Phase Membership Inference Attacks on Large Language Models"** by Ahmad Mohammadi and Ivan Habernal.
+
+The paper is accepted at the *Transactions of the Association for Computational Linguistics (TACL)*.
 
 ## Installation
 
@@ -236,3 +238,27 @@ python decisions.py \
 --k_features        # Number of features to select (32)
 --selectors         # Feature selection: none, mrmr, cmi, mine
 ```
+
+---
+
+## Citation
+
+If you use this code, please cite our paper. We will update this entry when the paper is published.
+
+```bibtex
+@article{mohammadi2026etpmia,
+  title   = {Enhanced Two-Phase Membership Inference Attacks on Large Language Models},
+  author  = {Mohammadi, Ahmad and Habernal, Ivan},
+  journal = {Transactions of the Association for Computational Linguistics},
+  year    = {2026},
+  note    = {To appear}
+}
+```
+
+## License
+
+This code is released under the Apache License 2.0. See the [LICENSE](LICENSE) file.
+
+## Contact
+
+For questions, please open an issue or write to ahmad.mohammadi@ruhr-uni-bochum.de.
