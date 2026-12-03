@@ -48,8 +48,6 @@ python prepare.py \
 
 ```bash
 python scores.py \
-  --num_workers 2 \
-  --gpus_per_worker 2 \
   --tokens_path "work_bookmia/tokens/*.pt" \
   --model "meta-llama/Meta-Llama-3-70B" \
   --ref_model "meta-llama/Llama-2-7b-hf" \
@@ -202,9 +200,20 @@ python scores.py \
 
 **Step 3: Apply trained models**
 
+Add the aggregator scores to the target books:
+
 ```bash
 python inject.py \
   --target_scores_jsonl "work_target/scores/target.jsonl" \
+  --aggregators_dir "work_proxy/eval" \
+  --selectors "none mrmr cmi mine"
+```
+
+Add the same aggregator scores to the proxy books. The decision step needs them to set the thresholds:
+
+```bash
+python inject.py \
+  --target_scores_jsonl "work_proxy/scores/proxy.jsonl" \
   --aggregators_dir "work_proxy/eval" \
   --selectors "none mrmr cmi mine"
 ```
@@ -213,15 +222,12 @@ python inject.py \
 
 ```bash
 python decisions.py \
-  --target_scores "work_target/scores/target.jsonl" \
-  --features_csv "work_proxy/eval/none/single_features.csv" \
-  --aggregators_csv "work_proxy/eval/summary_aggregators.csv" \
-  --aggregation_rule majority \
-  --score_space raw zscore percentile \
+  --proxy_jsonl "work_proxy/scores/proxy.jsonl" \
+  --target_jsonl "work_target/scores/target.jsonl" \
   --outdir "work_target/decisions"
 ```
 
-**Output:** Detected books in `work_target/decisions/book_decisions.csv`
+**Output:** Book-level decisions in `work_target/decisions/target_decisions_multi.csv`. The thresholds are in `thresholds_multi.csv` and the proxy results in `proxy_decisions_multi.csv`.
 
 ---
 
